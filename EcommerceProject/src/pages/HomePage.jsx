@@ -1,8 +1,21 @@
-
+import axios from 'axios'
 import Header from '../components/Header.jsx'
-import products from '../products.js'
+import { useState,useEffect } from 'react'
 import './HomePage.css'
 function HomePage(){
+  const [products,setProducts] = useState([]);
+
+  useEffect(()=>{
+      axios.get('http://localhost:3000/api/products')
+  .then((response)=>{
+    setProducts(response.data);
+    })
+  .catch((error)=>{
+    console.error('Error fetching products:', error);
+  })
+  },[])
+
+
     return(
     <>
     <link rel="icon" type="image/svg+xml" href="home-favicon.png" />
