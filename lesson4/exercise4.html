@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+    <style>
+    .onButton{
+        background-color: rgb(25,135,84);
+        color: white;
+        padding: 5px 10px ;
+        border: none;
+        border-radius: 2px;
+    }
+    .offButton{
+        background-color: rgb(220,53,69);
+        color: white;
+        padding: 5px 10px ;
+        border: none;
+        border-radius: 2px;
+    }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+   function App(){
+ const[count,setCount]=React.useState(0);
+ const buttonRef = React.useRef();
+ const intervalRef =React.useRef();
+ function handleCount(){
+    setCount(count+1);
+ }
+
+ function handleReset(){
+    setCount(0);
+    clearInterval(intervalRef.current);
+     intervalRef.current = null;
+ }
+
+ function handleAutoClick(){
+   intervalRef.current = setInterval(()=>{
+ const buttonElem = buttonRef.current;
+ if(buttonElem){
+    buttonElem.click();
+ }
+  },1000)
+    
+ }
+   return(
+    <>
+   <button onClick={handleCount} ref={buttonRef}>Clicked {count} {count===1?'time' : 'times'}</button>
+   <button onClick={handleReset}>Reset</button>
+   <button onClick={handleAutoClick}>Auto Click</button>
+    </>
+   )
+   }
+
+   
+
+   const container = document.querySelector('.js-container');
+   ReactDOM.createRoot(container).render(
+    <App />
+
+   );
+    
+    </script>
+  </body>
+</html>
+
